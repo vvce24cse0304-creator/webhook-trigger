@@ -12,14 +12,26 @@ pipeline {
         stage('Build & Execute Script') {
             steps {
                 echo 'Running first.py...'
-                bat 'python first.py'
+                script {
+                    if (isUnix()) {
+                        sh 'python3 first.py'
+                    } else {
+                        bat 'python first.py'
+                    }
+                }
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                script {
+                    if (isUnix()) {
+                        sh 'echo "Python script executed successfully!"'
+                    } else {
+                        bat 'echo "Python script executed successfully!"'
+                    }
+                }
             }
         }
     }
